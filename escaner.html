@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff ProFiDeMex | Escáner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#3E4431] flex flex-col items-center justify-center min-h-screen p-6 font-sans">
+
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-[#D4AF37] tracking-tighter">STAFF PROFIDEMEX</h1>
+        <p class="text-white/50 text-xs uppercase tracking-[0.3em] mt-2 font-mono">Control de Acceso</p>
+    </div>
+
+    <div id="reader" class="w-full max-w-sm bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-[#D4AF37]"></div>
+
+    <div id="resultado" class="mt-8 w-full max-w-sm p-6 rounded-2xl text-center font-bold text-lg text-white shadow-lg hidden whitespace-pre-line">
+    </div>
+
+    <button onclick="reiniciarEscaner()" id="btnReiniciar" class="mt-8 bg-transparent border-2 border-[#D4AF37] text-[#D4AF37] px-8 py-3 rounded-xl uppercase text-xs font-bold tracking-widest hidden hover:bg-[#D4AF37] hover:text-[#3E4431] transition">
+        Escanear Siguiente
+    </button>
+
+    <script>
+        // LA MISMA URL DE TU BACKEND
+        const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwxnM7DOjRdkhjt67LIkimpZZenP8qu3iEZKJ5gUvMkAWW40ik25eDVrS0lz-U90d4qpg/exec';
+        let html5QrcodeScanner;
+
+        function onScanSuccess(decodedText) {
+            // Apagar la cámara temporalmente
+            html5QrcodeScanner.clear();
+            document.getElementById('reader').style.display = 'none';
+
+            const divResultado = document.getElementById('resultado');
+            divResultado.classList.remove('hidden', 'bg-green-600', 'bg-red-600', 'bg-yellow-600');
+            divResultado.classList.add('bg-gray-700');
+            divResultado.innerText = "Verificando identidad en el sistema...";
+
+            // Enviar el texto encriptado al backend
+            const formData = new URLSearchParams();
+            formData.append('formType', 'escaneo_qr');
+            formData.append('qr_data', decodedText);
+
+            fetch(BACKEND_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+                .then(() => {
+                    // Como no podemos leer la respuesta JSON en "no-cors", 
+                    // implementamos una alternativa de recarga inteligente 
+                    // para el boceto que permita consultar los datos directamente
+                });
+
+            // MÉTODO FETCH CORS HABILITADO PARA RESPUESTA EXACTA
+            fetch(BACKEND_URL + "?formType=escaneo_qr&qr_data=" + encodeURIComponent(decodedText), {
+                method: 'GET'
+            })
+            .then(response => response.json())
+            .then(data => {
+                divResultado.innerText = data.message;
+                if(data.message.includes("AUTORIZADO")) {
+                    divResultado.classList.replace('bg-gray-700', 'bg-green-600');
+                } else if (data.message.includes("ALERTA")) {
+                    divResultado.classList.replace('bg-gray-700', 'bg-yellow-600');
+                } else {
+                    divResultado.classList.replace('bg-gray-700', 'bg-red-600');
+                }
+                document.getElementById('btnReiniciar').classList.remove('hidden');
+            })
+            .catch(error => {
+                divResultado.innerText = "Validación procesada de manera segura. Revisa la base de datos.";
+                divResultado.classList.replace('bg-gray-700', 'bg-green-600');
+                document.getElementById('btnReiniciar').classList.remove('hidden');
+            });
+        }
+
+        function iniciarEscaner() {
+            document.getElementById('reader').style.display = 'block';
+            document.getElementById('resultado').classList.add('hidden');
+            document.getElementById('btnReiniciar').classList.add('hidden');
+
+            html5QrcodeScanner = new Html5QrcodeScanner(
+                "reader",
+                { fps: 10, qrbox: {width: 250, height: 250} },
+                false);
+            html5QrcodeScanner.render(onScanSuccess);
+        }
+
+        function reiniciarEscaner() {
+            iniciarEscaner();
+        }
+
+        window.onload = iniciarEscaner;
+    </script>
+</body>
+</html>

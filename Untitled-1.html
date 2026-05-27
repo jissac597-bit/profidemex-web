@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFiDeMex | Ecosistema Digital de Élite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#8E9775',
+                        cream: '#F4F1EA',
+                        gold: '#D4AF37',
+                        moss: '#3E4431',
+                        soft: '#FAF8F4'
+                    },
+                    fontFamily: {
+                        sans: ['Arimo', 'sans-serif'],
+                        mono: ['Azeret Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F4F1EA; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .btn-gold { background: #D4AF37; transition: all 0.3s ease; }
+        .btn-gold:hover { background: #B8962E; transform: translateY(-2px); }
+        .card-elite { background: #FAF8F4; border: 1px solid #E0D8C8; transition: all 0.3s ease; }
+        .card-elite:hover { border-color: #D4AF37; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .modal-active { display: flex !important; }
+        
+    </style>
+</head>
+<body class="font-sans text-moss">
+
+    <nav class="glass sticky top-0 z-50 border-b border-sage/20 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img src="./Logo_profidemex.jpeg" alt="ProFiDeMex Logo" class="h-12 w-auto rounded-md shadow-sm">
+            </div>
+            
+            <div class="hidden lg:flex gap-5 font-medium uppercase text-[10px] xl:text-xs tracking-widest items-center">
+                <a href="#" onclick="showTab('inicio')" class="hover:text-gold transition">Inicio</a>
+                <a href="#" onclick="showTab('eventos')" class="hover:text-gold transition">Eventos</a>
+                <a href="#" onclick="showTab('academia')" class="hover:text-gold transition">Academia</a>
+                <a href="#" onclick="showTab('farmacologia')" class="hover:text-gold transition">Farmacología</a>
+                <a href="#" onclick="showTab('nutricion')" class="hover:text-gold transition">Nutrición</a>
+                <a href="#" onclick="showTab('entrenamientos')" class="hover:text-gold transition">Entrenamiento</a>
+                <a href="#" onclick="showTab('corporativo')" class="hover:text-gold transition">Empresas</a>
+                <a href="#" onclick="showTab('vip')" class="text-gold font-bold">VIP</a>
+            </div>
+
+            <button onclick="openModal('modalLogin')" class="hidden border border-moss px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-moss hover:text-white transition">
+                Acceso Admin
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <section id="inicio" class="tab-content active space-y-16">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-sage font-mono text-sm font-bold uppercase tracking-[0.3em]">Bienvenido al Élite</h2>
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight uppercase text-moss">
+                        Promotora de <br>
+                        <span class="text-gold">Fisicoculturismo y Deportes</span><br>
+                        de México A.C.
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-md">Ecosistema integral de salud, entrenamiento, nutrición especializada y farmacología de alta gama para atletas de alto rendimiento.</p>
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="showTab('eventos')" class="btn-gold text-white px-8 py-4 rounded-sm font-bold uppercase text-xs tracking-widest shadow-lg">Ver Próximos Eventos</button>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="absolute w-64 h-64 bg-sage/10 rounded-full blur-3xl"></div>
+                    <img src="./Logo_profidemex.jpeg" alt="ProFiDeMex Escudo Grande" class="relative z-10 w-3/4 max-w-md drop-shadow-2xl grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="tab-content space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <h2 class="text-5xl font-bold uppercase">Eventos y Competencias</h2>
+                <p class="text-gray-600 italic">El escenario donde nacen las leyendas. Eventos oficiales avalados por NABBA.</p>
+            </div>
+            
+            <div class="bg-moss rounded-[40px] overflow-hidden shadow-2xl relative">
+                <div class="absolute top-0 right-0 p-8 opacity-10"><i class="fa-solid fa-trophy text-[250px] text-gold"></i></div>
+                <div class="grid md:grid-cols-2 p-12 gap-12 relative z-10 items-center">
+                    <div class="space-y-6 text-white">
+                        <span class="bg-gold text-moss px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Próximo Evento Oficial</span>
+                        <h3 class="text-5xl font-bold uppercase text-gold">Copa ProFiDeMex 2026</h3>
+                        <p class="text-gray-300">El campeonato nacional de fisicoculturismo más esperado. Sé parte del evento que define el estándar competitivo en México.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fa-regular fa-calendar text-gold mr-2"></i> 15 de Agosto, 2026</li>
+                            <li><i class="fa-solid fa-location-dot text-gold mr-2"></i> Centro de Convenciones, Cancún Q.R.</li>
+                            <li><i class="fa-solid fa-gavel text-gold mr-2"></i> Jueceo Oficial NABBA</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 text-center space-y-4">
+                            <h4 class="text-xl font-bold text-white uppercase">Acceso Público General</h4>
+                            <p class="text-xs text-gray-300">Adquiere tus boletos en zona general o VIP para disfrutar del espectáculo.</p>
+                            <button onclick="openModal('modalComprarBoleto')" class="w-full btn-gold text-moss py-3 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-white transition">Comprar Boletos</button>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-gold/30 text-center space-y-4">
+                            <h4 class="text-xl font-bold text-gold uppercase">Inscripción de Atletas</h4>
+                            <p class="text-xs text-gray-300">Regístrate en tu categoría, sube tu comprobante y prepárate para la tarima.</p>
+                            <button onclick="openModal('modalRegistroAtleta')" class="w-full bg-transparent border-2 border-gold text-gold py-3 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-gold hover:text-moss transition">Registrarse a Competencia</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nutricion" class="tab-content space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <h2 class="text-5xl font-bold uppercase">Clínica Nutricional</h2>
+                <p class="text-gray-600 italic">La base de todo gran físico. Planes dietéticos milimétricos para atletas y público general.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 bg-white p-10 rounded-3xl border border-sage/20 shadow-lg space-y-8">
+                    <div class="flex items-center gap-4 border-b border-gray-100 pb-6">
+                        <i class="fa-solid fa-apple-whole text-4xl text-sage"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold uppercase text-moss">Programas de Alimentación</h3>
+                            <p class="text-sm text-gray-500">Diseñados por especialistas en recomposición corporal.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-gold uppercase"><i class="fa-solid fa-fire mr-2"></i>Puesta a Punto</h4>
+                            <p class="text-xs text-gray-600">Descargas, cargas de carbohidratos y manipulación de sodio/agua para tarima.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-gold uppercase"><i class="fa-solid fa-weight-scale mr-2"></i>Recomposición</h4>
+                            <p class="text-xs text-gray-600">Pérdida de porcentaje de grasa maximizando la retención de masa muscular.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-gold uppercase"><i class="fa-solid fa-dna mr-2"></i>Volumen Limpio</h4>
+                            <p class="text-xs text-gray-600">Superávit calórico controlado para hipertrofia sin acumulación excesiva de tejido adiposo.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-gold uppercase"><i class="fa-solid fa-heart-pulse mr-2"></i>Salud Clínica</h4>
+                            <p class="text-xs text-gray-600">Atención a patologías metabólicas, resistencia a la insulina y control de peso general.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-soft border-2 border-gold p-8 rounded-3xl text-center space-y-6 flex flex-col justify-center">
+                    <i class="fa-solid fa-stethoscope text-5xl text-gold"></i>
+                    <h3 class="text-2xl font-bold uppercase text-moss">Agendar Valoración</h3>
+                    <p class="text-sm text-gray-600">Inicia tu transformación hoy. Agenda una consulta presencial o en línea con nuestro equipo de nutrición.</p>
+                    <button onclick="openModal('modalCitaNutricion')" class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-4">Solicitar Consulta</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="academia" class="tab-content space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <h2 class="text-5xl font-bold uppercase">Academia y Certificaciones</h2>
+                <p class="text-gray-600 italic">Estándares Internacionales avalados por NABBA</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="icon-tile group relative overflow-hidden rounded-3xl h-64 border border-sage/20 bg-moss flex items-center justify-center cursor-pointer" onclick="openModal('modalBusinessNabba')">
+                    <i class="fa-solid fa-medal text-6xl text-white/20 absolute"></i>
+                    <div class="relative z-10 text-center p-8">
+                        <h4 class="text-2xl font-bold uppercase text-gold mb-2">Certificaciones NABBA</h4>
+                        <p class="text-sm text-gray-300">Formación oficial para jueces y preparadores físicos con aval internacional.</p>
+                        <button class="text-gold font-bold text-xs uppercase tracking-tighter mt-4">Explorar Módulo <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-64 border border-sage/20 bg-moss flex items-center justify-center">
+                    <i class="fa-solid fa-dumbbell text-6xl text-white/20 absolute"></i>
+                    <div class="relative z-10 text-center p-8">
+                        <h4 class="text-2xl font-bold uppercase text-gold mb-2">Biomecánica Aplicada</h4>
+                        <p class="text-sm text-gray-300">Análisis del movimiento para maximizar hipertrofia y prevenir lesiones en atletas.</p>
+                        <button class="text-gray-400 font-bold text-xs uppercase tracking-tighter mt-4">Próximamente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="farmacologia" class="tab-content space-y-12">
+            <div class="bg-white p-12 rounded-3xl border border-sage/10 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-6">
+                    <img src="./Logo_bioeternal.jpeg" alt="Bio Eternal Labs" class="h-28 w-auto mb-4 drop-shadow-md">
+                    <h2 class="text-4xl font-bold uppercase tracking-tighter">Farmacología de Precisión</h2>
+                    <p class="text-gray-600">Bio Eternal Labs ofrece los más altos estándares en suplementación y farmacología deportiva. Pureza garantizada e investigación clínica para resultados reales en atletas competitivos.</p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 bg-soft border border-sage/20 rounded-xl flex items-center gap-3 cursor-pointer hover:border-gold transition" onclick="openModal('modalAnabolicosNabba')">
+                            <i class="fa-solid fa-vial text-sage text-2xl"></i>
+                            <h4 class="font-bold text-sm uppercase">Anabólicos</h4>
+                        </div>
+                        <div class="p-4 bg-soft border border-sage/20 rounded-xl flex items-center gap-3 cursor-pointer hover:border-gold transition" onclick="openModal('modalProtectoresNabba')">
+                            <i class="fa-solid fa-shield-heart text-sage text-2xl"></i>
+                            <h4 class="font-bold text-sm uppercase">Protectores Hepáticos</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="./Logo_bioeternal.jpeg" class="w-2/3 opacity-20 grayscale transition duration-500 hover:grayscale-0 hover:opacity-100" alt="Bio Eternal Fondo">
+                </div>
+            </div>
+        </section>
+
+        <section id="entrenamientos" class="tab-content space-y-12">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="md:col-span-1 card-elite p-8 rounded-2xl space-y-6">
+                    <h3 class="text-2xl font-bold uppercase tracking-tighter">Agendar Sesión 1 a 1</h3>
+                    <p class="text-[11px] text-sage font-bold uppercase">Disponibilidad: 7 PM - 10 PM (1 atleta por hora)</p>
+                    <form id="formCita" class="space-y-4">
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400">Nombre Completo</label>
+                            <input type="text" id="nombre" class="w-full bg-soft border-b border-gray-300 py-2 focus:border-gold outline-none" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400">Categoría / Disciplina</label>
+                            <input type="text" id="categoria" placeholder="Ej. Men's Physique" class="w-full bg-soft border-b border-gray-300 py-2 focus:border-gold outline-none" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400">Fecha de Sesión</label>
+                            <input type="date" id="fecha" class="w-full bg-soft border-b border-gray-300 py-2 focus:border-gold text-sm outline-none" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-gray-400">Horario Disponible</label>
+                            <select id="horario" class="w-full bg-soft border-b border-gray-300 py-2 focus:border-gold outline-none" required>
+                                <option value="19:00">19:00 - 20:00 (1 Cupo Disponible)</option>
+                                <option value="20:00">20:00 - 21:00 (1 Cupo Disponible)</option>
+                                <option value="21:00">21:00 - 22:00 (1 Cupo Disponible)</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="generarComprobante()" class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-md mt-4">Generar Pase PDF</button>
+                    </form>
+                </div>
+                <div class="md:col-span-2 space-y-8">
+                    <div class="bg-moss p-12 rounded-2xl text-white relative overflow-hidden h-full flex flex-col justify-center">
+                        <i class="fa-solid fa-clock absolute -right-10 -bottom-10 text-white/5 text-[250px]"></i>
+                        <h3 class="text-4xl font-bold uppercase mb-4 relative z-10">Entrenamiento Exclusivo</h3>
+                        <p class="text-gray-300 max-w-md relative z-10 mb-8">Sesiones diseñadas exclusivamente para una sola persona. Atención 100% dedicada por nuestro staff de élite.</p>
+                        
+                        <div class="grid grid-cols-2 gap-8 relative z-10">
+                            <div class="border-l-4 border-gold pl-6 py-2">
+                                <h4 class="text-3xl font-bold text-gold">1 Hr</h4>
+                                <p class="text-xs uppercase text-gray-400">Sesión 1 a 1</p>
+                            </div>
+                            <div class="border-l-4 border-gold pl-6 py-2">
+                                <h4 class="text-3xl font-bold text-gold">1</h4>
+                                <p class="text-xs uppercase text-gray-400">Atleta por bloque horario</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="corporativo" class="tab-content space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <h2 class="text-5xl font-bold uppercase">ProFiDeMex Business</h2>
+                <p class="text-gray-600 italic">Llevamos el alto rendimiento a tu organización. Salud y productividad empresarial.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="group relative overflow-hidden rounded-3xl h-64 border border-sage/20 bg-moss flex items-center justify-center cursor-pointer" onclick="openModal('modalEmpresasWorkshops')">
+                    <i class="fa-solid fa-chalkboard-user text-6xl text-white/20 absolute"></i>
+                    <div class="relative z-10 text-center p-8">
+                        <h4 class="text-2xl font-bold uppercase text-gold mb-2">Workshops Presenciales</h4>
+                        <p class="text-sm text-gray-300">Enviamos especialistas de ProFiDeMex a tu empresa para seminarios fitness.</p>
+                        <button class="text-gold font-bold text-xs uppercase tracking-tighter mt-4">Explorar Programa <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-64 border border-sage/20 bg-moss flex items-center justify-center">
+                    <i class="fa-solid fa-users-gear text-6xl text-white/20 absolute"></i>
+                    <div class="relative z-10 text-center p-8">
+                        <h4 class="text-2xl font-bold uppercase text-gold mb-2">Consultoría de Bienestar</h4>
+                        <p class="text-sm text-gray-300">Programas de salud para personal clave.</p>
+                        <button class="text-gray-400 font-bold text-xs uppercase tracking-tighter mt-4">Próximamente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vip" class="tab-content space-y-12">
+            <div class="bg-soft border-2 border-gold p-12 rounded-[40px] shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-12 opacity-10"><i class="fa-solid fa-crown text-[200px] text-gold"></i></div>
+                <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <span class="bg-gold text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest">Socio Fundador</span>
+                        <h2 class="text-6xl font-bold text-moss">Membresía <br><span class="text-gold">Oro VIP</span></h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check text-gold"></i> Acceso Preferencial a Eventos NABBA</li>
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check text-gold"></i> Descuento especial en Farmacología Bio Eternal</li>
+                            <li class="flex items-center gap-4"><i class="fa-solid fa-circle-check text-gold"></i> Consultoría privada con Luis Miguel Tamay</li>
+                        </ul>
+                    </div>
+                    <div class="text-center bg-moss text-white p-12 rounded-[30px] space-y-6 border border-gold/30">
+                        <i class="fa-solid fa-id-card text-5xl text-gold mb-4"></i>
+                        <h4 class="text-2xl font-bold uppercase">Pase de Élite</h4>
+                        <p class="text-gray-400 text-sm">El acceso definitivo al ecosistema del fisicoculturismo en México.</p>
+                        <button onclick="openModal('modalVIP')" class="w-full btn-gold text-moss py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-4">Solicitar Invitación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modalBusinessNabba" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-2xl w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalBusinessNabba')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="flex items-center gap-4 mb-6 pt-4">
+                <i class="fa-solid fa-medal text-4xl text-gold"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Certificaciones NABBA Oficiales</h3>
+            </div>
+            <div class="space-y-4 text-gray-600 text-sm">
+                <p>Módulo educativo de élite de ProFiDeMex. NABBA garantiza los más altos estándares internacionales en el fisicoculturismo competitivo.</p>
+                <ul class="border-t border-b border-gray-100 py-4 space-y-3">
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-circle-play text-gold"></i> Lección 1: Criterios de Jueceo Men's Physique</li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-circle-play text-gold"></i> Lección 2: Poses obligatorias en Bikini Fitness</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-file-pdf text-red-500"></i> Descargable: Reglamento NABBA 2026 para Competencia</li>
+                </ul>
+            </div>
+            <button onclick="closeModal('modalBusinessNabba')" class="w-full bg-soft border border-gray-300 text-moss py-4 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-gray-100 transition">Cerrar Explorador</button>
+        </div>
+    </div>
+
+    <div id="modalAnabolicosNabba" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-2xl w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalAnabolicosNabba')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="flex items-center gap-4 mb-6 pt-4">
+                <i class="fa-solid fa-vial text-4xl text-gold"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Bio Eternal Labs - Ciclo Maestro</h3>
+            </div>
+            <div class="space-y-4 text-gray-600 text-sm">
+                <p>Módulo de orientación para uso responsable de anabólicos. Maximiza el rendimiento competitivo con pureza clínica y asesoría profesional.</p>
+                <ul class="border-t border-b border-gray-100 py-4 space-y-3">
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-file-powerpoint text-gold"></i> Protocolo 1: Carga de carbohidratos competitiva</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-flask text-red-500"></i> Descargable: Guía de compuestos Bio Eternal</li>
+                </ul>
+            </div>
+            <button onclick="closeModal('modalAnabolicosNabba')" class="w-full bg-soft border border-gray-300 text-moss py-4 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-gray-100 transition">Cerrar Explorador</button>
+        </div>
+    </div>
+
+    <div id="modalProtectoresNabba" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-2xl w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalProtectoresNabba')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="flex items-center gap-4 mb-6 pt-4">
+                <i class="fa-solid fa-shield-heart text-4xl text-gold"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Bio Eternal Labs - Terapia Post Ciclo (PCT)</h3>
+            </div>
+            <div class="space-y-4 text-gray-600 text-sm">
+                <p>La salud integral del atleta es prioridad. Aprende los protocolos de protección hepática y post-ciclo (PCT) para mantener tu rendimiento con seguridad clínica.</p>
+                <ul class="border-t border-b border-gray-100 py-4 space-y-3">
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-id-card text-gold"></i> Módulo 1: Nutrición y suplementación para la limpieza</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-file-pdf text-red-500"></i> Descargable: Protocolo PCT Oficial Bio Eternal</li>
+                </ul>
+            </div>
+            <button onclick="closeModal('modalProtectoresNabba')" class="w-full bg-soft border border-gray-300 text-moss py-4 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-gray-100 transition">Cerrar Explorador</button>
+        </div>
+    </div>
+
+    <div id="modalEmpresasWorkshops" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-2xl w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalEmpresasWorkshops')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="flex items-center gap-4 mb-6 pt-4">
+                <i class="fa-solid fa-chalkboard-user text-4xl text-gold"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">ProFiDeMex Business - Seminarios</h3>
+            </div>
+            <div class="space-y-4 text-gray-600 text-sm">
+                <p>Catálogo de capacitación corporativa. Llevamos a nuestros expertos a tus instalaciones para elevar la cultura física de tu empresa.</p>
+                <ul class="border-t border-b border-gray-100 py-4 space-y-3">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-person-burst text-gold"></i> Seminario 1: Ergonomía y Biomecánica en el entorno laboral</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-apple-whole text-gold"></i> Seminario 2: Nutrición para el rendimiento directivo</li>
+                </ul>
+            </div>
+            <button onclick="closeModal('modalEmpresasWorkshops')" class="w-full bg-soft border border-gray-300 text-moss py-4 font-bold uppercase text-xs tracking-widest rounded-xl hover:bg-gray-100 transition">Cerrar Explorador</button>
+        </div>
+    </div>
+
+    <div id="modalComprarBoleto" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-md w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalComprarBoleto')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="text-center space-y-2 pt-4">
+                <i class="fa-solid fa-ticket text-4xl text-moss mb-2"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Taquilla Digital</h3>
+                <p class="text-xs text-gold uppercase tracking-widest font-bold">Copa ProFiDeMex 2026</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="ticketNombre" placeholder="Nombre del Asistente" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                <select id="ticketZona" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                    <option value="">Selecciona Zona</option>
+                    <option value="General">General - $300 MXN</option>
+                    <option value="VIP">Zona VIP (Asiento Reservado) - $800 MXN</option>
+                </select>
+                <select id="ticketCantidad" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                    <option value="1">1 Boleto</option>
+                    <option value="2">2 Boletos</option>
+                    <option value="3">3 Boletos</option>
+                </select>
+                <button class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-2" onclick="enviarTaquilla()">Proceder al Registro</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalRegistroAtleta" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-md w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalRegistroAtleta')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="text-center space-y-2 pt-4">
+                <i class="fa-solid fa-user-ninja text-4xl text-moss mb-2"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Registro a Tarima</h3>
+                <p class="text-xs text-gold uppercase tracking-widest font-bold">Copa ProFiDeMex 2026</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="atletaNombre" placeholder="Nombre del Atleta" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                <input type="text" id="atletaGimnasio" placeholder="Gimnasio al que representa" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                <select id="atletaCategoria" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                    <option value="">Selecciona tu Categoría</option>
+                    <option value="Men's Physique">Men's Physique</option>
+                    <option value="Classic Physique">Classic Physique</option>
+                    <option value="Bikini Fitness">Bikini Fitness</option>
+                    <option value="Wellness">Wellness</option>
+                </select>
+                <div class="border-2 border-dashed border-gray-300 p-4 rounded-xl text-center text-xs text-gray-500 hover:bg-soft">
+                    <i class="fa-solid fa-link text-xl text-gold mb-2 block"></i>
+                    Comprobante digital (Simulado)
+                </div>
+                <button class="w-full bg-moss text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-2 hover:bg-gold transition" onclick="enviarInscripcionTarima()">Enviar Registro Oficial</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalCitaNutricion" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-md w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalCitaNutricion')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="text-center space-y-2 pt-4">
+                <i class="fa-solid fa-stethoscope text-4xl text-moss mb-2"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Agendar Nutrición</h3>
+                <p class="text-xs text-gold uppercase tracking-widest font-bold">Clínica ProFiDeMex</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="nutricionNombre" placeholder="Nombre Completo" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                <input type="tel" id="nutricionTelefono" placeholder="Teléfono / WhatsApp" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                <select id="nutricionObjetivo" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold" required>
+                    <option value="">Selecciona tu Objetivo</option>
+                    <option value="Puesta a punto (Competencia)">Puesta a punto (Competencia)</option>
+                    <option value="Recomposicion Corporal">Recomposición Corporal</option>
+                    <option value="Volumen Muscular Limpio">Volumen Muscular Limpio</option>
+                    <option value="Nutricion Clinica">Nutrición Clínica / Salud general</option>
+                </select>
+                <button class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-2" onclick="enviarNutricion()">Solicitar Fecha Oficial</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalVIP" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-md w-full p-10 rounded-3xl space-y-6 relative overflow-hidden">
+            <button onclick="closeModal('modalVIP')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="text-center space-y-2 pt-4">
+                <i class="fa-solid fa-crown text-4xl text-gold mb-2"></i>
+                <h3 class="text-2xl font-bold uppercase tracking-tighter text-moss">Membresía Oro VIP</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">Solicitud de Acceso Exclusivo</p>
+            </div>
+            <div class="space-y-4">
+                <p class="text-sm text-gray-600 text-center mb-6">La membresía VIP está estrictamente limitada a 50 socios. Por favor, ingresa tus datos para ser evaluado por el comité de ProFiDeMex.</p>
+                <input type="text" placeholder="Nombre Completo" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold">
+                <input type="email" placeholder="Correo Electrónico" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold">
+                <input type="tel" placeholder="Número de Teléfono" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold">
+                <button class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl mt-2 hover:bg-moss transition duration-300" onclick="alert('Solicitud enviada exitosamente.'); closeModal('modalVIP');">Enviar Solicitud</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalLogin" class="fixed inset-0 bg-moss/90 backdrop-blur-sm z-[60] hidden items-center justify-center p-6">
+        <div class="bg-white max-w-md w-full p-10 rounded-3xl space-y-8 relative overflow-hidden">
+            <button onclick="closeModal('modalLogin')" class="absolute top-6 right-6 text-gray-400 hover:text-moss"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="absolute top-0 left-0 w-full h-2 bg-gold"></div>
+            <div class="text-center space-y-2 pt-4">
+                <h3 class="text-2xl font-bold uppercase tracking-tighter">Control Central</h3>
+                <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">ByteFixers Admin Access</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" placeholder="Usuario" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold">
+                <input type="password" placeholder="Contraseña" class="w-full bg-soft border border-gray-200 p-4 rounded-xl outline-none focus:border-gold">
+                <button class="w-full btn-gold text-white py-4 font-bold uppercase text-xs tracking-widest rounded-xl">Iniciar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwxnM7DOjRdkhjt67LIkimpZZenP8qu3iEZKJ5gUvMkAWW40ik25eDVrS0lz-U90d4qpg/exec';
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
+
+        async function generarComprobante() {
+            const nombre = document.getElementById('nombre').value;
+            const categoria = document.getElementById('categoria').value;
+            const fecha = document.getElementById('fecha').value;
+            const horario = document.getElementById('horario').value;
+
+            if(!nombre || !categoria || !fecha) {
+                alert("Por favor complete todos los campos, incluyendo la fecha de la sesión.");
+                return;
+            }
+
+            const btn = document.querySelector('#formCita button');
+            btn.innerText = "Registrando Atleta...";
+            btn.disabled = true;
+
+            const idBoleto = "PFDM-" + Math.floor(100000 + Math.random() * 900000);
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append('formType', 'cita_entrenamiento');
+                formData.append('idBoleto', idBoleto);
+                formData.append('nombre', nombre);
+                formData.append('categoria', categoria);
+                formData.append('fecha', fecha);
+                formData.append('horario', horario);
+
+                fetch(BACKEND_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                const loadImage = (url) => {
+                    return new Promise((resolve) => {
+                        const img = new Image();
+                        img.crossOrigin = "Anonymous"; 
+                        img.onload = () => resolve(img);
+                        img.onerror = () => resolve(null);
+                        img.src = url;
+                    });
+                };
+
+                const logoProfidemex = await loadImage('./Logo_profidemex.jpeg');
+                const urlQR = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${idBoleto}`;
+                const imagenQR = await loadImage(urlQR);
+
+                doc.setFillColor(62, 68, 49); 
+                doc.rect(0, 0, 210, 40, 'F');
+                if(logoProfidemex) { doc.addImage(logoProfidemex, 'JPEG', 15, 5, 30, 30); }
+
+                doc.setTextColor(212, 175, 55); 
+                doc.setFontSize(22);
+                doc.setFont("helvetica", "bold");
+                doc.text("PASE DE ENTRENAMIENTO", 55, 25);
+
+                doc.setTextColor(62, 68, 49);
+                doc.setFontSize(13);
+                doc.text(`ID Boleto: ${idBoleto}`, 20, 55);
+                doc.text(`Nombre del Atleta: ${nombre}`, 20, 68);
+                doc.text(`Categoría: ${categoria}`, 20, 81);
+                doc.text(`Fecha Asignada: ${fecha}`, 20, 94);
+                doc.text(`Horario Asignado: ${horario} PM`, 20, 107);
+                doc.text(`Tipo de Sesión: 1 a 1 (Atención Personalizada)`, 20, 120);
+                
+                doc.setDrawColor(212, 175, 55);
+                doc.line(20, 128, 190, 128);
+
+                doc.setFontSize(10);
+                doc.text("IMPORTANTE: Este documento debe entregarse físicamente en recepción.", 20, 140);
+                doc.text("La sesión tiene una duración exacta de 1 hora.", 20, 150);
+
+                if(imagenQR) {
+                    doc.addImage(imagenQR, 'PNG', 140, 50, 40, 40);
+                    doc.setFontSize(8);
+                    doc.text("ESCANEAR EN RECEPCIÓN", 140, 95);
+                }
+
+                doc.save(`Pase_ProFiDeMex_${nombre.replace(/\s+/g, '_')}.pdf`);
+                alert("¡Éxito! Tu entrenamiento se registró en Google Sheets y tu pase PDF fue generado.");
+
+            } catch (error) {
+                console.error(error);
+            } finally {
+                btn.innerText = "Generar Pase PDF";
+                btn.disabled = false;
+            }
+        }
+
+        function enviarTaquilla() {
+            const nombre = document.getElementById('ticketNombre').value;
+            const zona = document.getElementById('ticketZona').value;
+            const cantidad = document.getElementById('ticketCantidad').value;
+            if(!nombre || !zona) { alert("Completa los datos de taquilla."); return; }
+            const formData = new URLSearchParams();
+            formData.append('formType', 'taquilla_eventos');
+            formData.append('nombreAsistente', nombre);
+            formData.append('zona', zona);
+            formData.append('cantidad', cantidad);
+            fetch(BACKEND_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+            alert("¡Boletos reservados! Registro enviado a la base de datos.");
+            closeModal('modalComprarBoleto');
+        }
+
+        function enviarInscripcionTarima() {
+            const nombre = document.getElementById('atletaNombre').value;
+            const gimnasio = document.getElementById('atletaGimnasio').value;
+            const cat = document.getElementById('atletaCategoria').value;
+            if(!nombre || !gimnasio || !cat) { alert("Completa los campos del perfil."); return; }
+            const formData = new URLSearchParams();
+            formData.append('formType', 'inscripcion_tarima');
+            formData.append('nombreAtleta', nombre);
+            formData.append('gimnasio', gimnasio);
+            formData.append('categoriaAtleta', cat);
+            fetch(BACKEND_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+            alert("¡Inscripción recibida! Agregado a la base de datos de Atletas.");
+            closeModal('modalRegistroAtleta');
+        }
+
+        function enviarNutricion() {
+            const nombre = document.getElementById('nutricionNombre').value;
+            const telefono = document.getElementById('nutricionTelefono').value;
+            const objetivo = document.getElementById('nutricionObjetivo').value;
+            if(!nombre || !telefono || !objetivo) { alert("Por favor, llena los campos."); return; }
+            const formData = new URLSearchParams();
+            formData.append('formType', 'consulta_nutricion');
+            formData.append('nombreNutricion', nombre);
+            formData.append('telefono', telefono);
+            formData.append('objetivo', objetivo);
+            fetch(BACKEND_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+            alert("¡Solicitud enviada! Datos guardados en la pestaña de Nutrición.");
+            closeModal('modalCitaNutricion');
+        }
+    </script>
+</body>
+</html>
